@@ -28,6 +28,8 @@ Successful price fetches are cached for 15 minutes.
 5. Choose a plan and click **Create Web Service**.
 6. After deployment, test `/gold/bangalore/sheet` on the service URL.
 
+The CSV columns are `date`, `city`, `karat`, and `price_per_gram`.
+
 In Google Sheets, replace `YOUR-RENDER-SERVICE` with the service's hostname:
 
 ```text

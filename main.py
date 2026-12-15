@@ -50,8 +50,8 @@ def format_sheet_data(price: GoldPrice) -> str:
         ) from error
 
     return (
-        "date,city,karat,price_per_gram,currency,unit\n"
-        f"{price.date},Bangalore,24K,{numeric_amount:g},INR,gram\n"
+        "date,city,karat,price_per_gram\n"
+        f"{price.date},Bangalore,24K,{numeric_amount:g}\n"
     )
 
 
@@ -68,8 +68,6 @@ def get_bangalore_gold_price() -> dict[str, str]:
         "city": "Bangalore",
         "karat": "24K",
         "price_per_gram": price.price_per_gram,
-        "currency": "INR",
-        "unit": "gram",
     }
 
 
