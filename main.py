@@ -49,10 +49,7 @@ def format_sheet_data(price: GoldPrice) -> str:
             detail="Goodreturns returned an unrecognized 24K gold price.",
         ) from error
 
-    return (
-        "date,city,karat,price_per_gram\n"
-        f"{price.date},Bangalore,24K,{numeric_amount:g}\n"
-    )
+    return f"Bangalore 24k Physical Rate,{numeric_amount:g},{price.date}\n"
 
 
 @app.get("/")

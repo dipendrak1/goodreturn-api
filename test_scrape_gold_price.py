@@ -32,8 +32,7 @@ class ParseGoldPriceTests(unittest.TestCase):
 
         self.assertEqual(
             csv_data,
-            "date,city,karat,price_per_gram\n"
-            "15 December 2026,Bangalore,24K,12791\n",
+            "Bangalore 24k Physical Rate,12791,15 December 2026\n",
         )
 
     def test_json_response_omits_currency_and_unit(self) -> None:

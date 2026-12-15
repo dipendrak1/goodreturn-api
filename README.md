@@ -28,7 +28,8 @@ Successful price fetches are cached for 15 minutes.
 5. Choose a plan and click **Create Web Service**.
 6. After deployment, test `/gold/bangalore/sheet` on the service URL.
 
-The CSV columns are `date`, `city`, `karat`, and `price_per_gram`.
+The sheet endpoint returns one headerless row: `Bangalore 24k Physical Rate`,
+the numeric price, and the displayed date.
 
 In Google Sheets, replace `YOUR-RENDER-SERVICE` with the service's hostname:
 
@@ -36,10 +37,10 @@ In Google Sheets, replace `YOUR-RENDER-SERVICE` with the service's hostname:
 =IMPORTDATA("https://YOUR-RENDER-SERVICE.onrender.com/gold/bangalore/sheet")
 ```
 
-This outputs a CSV table with headers. To get only the numeric price per gram:
+This imports the three values into columns A-C. To get only the numeric price:
 
 ```text
-=INDEX(IMPORTDATA("https://YOUR-RENDER-SERVICE.onrender.com/gold/bangalore/sheet"),2,4)
+=INDEX(IMPORTDATA("https://YOUR-RENDER-SERVICE.onrender.com/gold/bangalore/sheet"),1,2)
 ```
 
 The source page describes the rates as indicative and excludes GST and other
